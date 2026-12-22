@@ -139,6 +139,6 @@ Derive any insights from the Data Set, and any recommendations on what `CDEBite`
 A `Power Point` or something similar for presentation of the entire project to the management.
 Project submission will close on the `23rd of December, 2026`.
 
-Github link should be submitted via the link [HERE]().
+Github link should be submitted via the link [HERE](https://forms.gle/Xb2sibHQgytwELYy6).
 
 ###  PLEASE REACH OUT ON SLACK IF CLARIFICATION NEEDED.
