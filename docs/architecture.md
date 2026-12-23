@@ -43,7 +43,7 @@ Incremental behavior will be source-aware. PostgreSQL uses `updated_at` where av
 | Source ingestion and raw Parquet | In progress | The assigned S3 App_Events and Driver_gps_pings prefixes were copied into the project bucket (62 objects, 13.5 MB). PostgreSQL and Sheets extraction, object profiling, load metadata, and warehouse loading remain. |
 | Airflow | Partly implemented | Local Airflow has support CSV validation and a manual Snowflake/dbt build DAG with two retries. Source ingestion, scheduling, and failure notifications remain. |
 | Docker and registry | Pending | No project image or registry push is implemented. |
-| CI/CD | Partly implemented | GitHub Actions runs Ruff and Python syntax checks and builds the Airflow image. Registry publishing and deployment are not configured. |
+| CI/CD | Partly implemented | GitHub Actions runs Ruff and Python syntax checks, builds the Airflow image, and publishes it to GitHub Container Registry on pushes to `main`. The first successful registry publish is pending. |
 | Terraform and remote state | Partly implemented | Terraform provisions the versioned, encrypted, private project data lake bucket and uses an S3 backend with locking. Remaining cloud resources are not yet provisioned. |
 | Documentation and presentation | In progress | Project docs and a management presentation summarize implemented scope, limitations, and next steps. |
 
