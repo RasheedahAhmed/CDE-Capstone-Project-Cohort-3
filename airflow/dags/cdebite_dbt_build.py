@@ -9,7 +9,6 @@ from airflow.utils.dates import days_ago
 
 from airflow import DAG
 
-
 DBT_DIR = Path("/opt/cdebite/dbt")
 DBT_BIN = "/opt/dbt-venv/bin/dbt"
 PROFILE_DIR = Path("/tmp/cdebite-dbt-profiles")

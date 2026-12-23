@@ -9,7 +9,6 @@ from airflow.utils.dates import days_ago
 
 from airflow import DAG
 
-
 CSV_PATH = Path("/opt/airflow/input/support_refunds_disputes.csv")
 EXPECTED_COLUMNS = [
     "ticket_id",
