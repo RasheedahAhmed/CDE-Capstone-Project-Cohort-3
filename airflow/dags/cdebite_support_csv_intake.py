@@ -4,10 +4,9 @@ import csv
 import hashlib
 from pathlib import Path
 
+from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.utils.dates import days_ago
-
-from airflow import DAG
 
 
 CSV_PATH = Path("/opt/airflow/input/support_refunds_disputes.csv")
