@@ -4,9 +4,9 @@ import os
 import subprocess
 from pathlib import Path
 
-from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.utils.dates import days_ago
+from airflow import DAG
 
 
 DBT_DIR = Path("/opt/cdebite/dbt")
