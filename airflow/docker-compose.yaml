@@ -9,10 +9,18 @@ services:
       - "8081:8080"
     environment:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT:-}
+      SNOWFLAKE_USER: ${SNOWFLAKE_USER:-}
+      SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE:-CDEBITE}
+      SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE:-COMPUTE_WH}
+      SNOWFLAKE_PRIVATE_KEY_PATH: /opt/airflow/.secrets/snowflake_dbt_key.p8
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${SNOWFLAKE_PRIVATE_KEY_PASSPHRASE:-}
     volumes:
       - airflow_data:/opt/airflow
       - ./dags:/opt/airflow/dags
       - ./input:/opt/airflow/input:ro
+      - ../dbt:/opt/cdebite/dbt:ro
+      - ../dbt/.secrets:/opt/airflow/.secrets:ro
     restart: unless-stopped
 
 volumes:

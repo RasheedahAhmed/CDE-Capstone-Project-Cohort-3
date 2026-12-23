@@ -99,7 +99,7 @@
       <h2>The S3 source copy is complete; extraction and automation remain</h2>
       <div class="cols">
         <div><p class="status">Access and data</p><ul><li>Copied both assigned S3 source folders: 62 objects, 13.5 MB, zero failures.</li><li>Three operational Sheets are loaded to Snowflake RAW; support/refunds CSV is in S3.</li><li>Obtain approved runtime/SSM access, then profile and load S3 Parquet and PostgreSQL.</li></ul></div>
-        <div><p class="status">Operations and release</p><ul><li>Extend Airflow from CSV validation to end-to-end ingestion and dbt, with retries and failure notifications.</li><li>Dockerfile packages the Airflow DAG and input; GitHub Actions checks Python syntax and builds the image.</li><li>Registry publishing and automated deployment remain to be configured.</li><li>Provision remaining approved infrastructure and submit the repository and presentation.</li></ul></div>
+        <div><p class="status">Operations and release</p><ul><li>Airflow has CSV validation and a manual Snowflake/dbt build DAG with retries; source ingestion, scheduling, and failure notifications remain.</li><li>Dockerfile packages Airflow and dbt; GitHub Actions checks Python syntax and builds the image.</li><li>Registry publishing and automated deployment remain to be configured.</li><li>Provision remaining approved infrastructure and submit the repository and presentation.</li></ul></div>
       </div>
       <div class="foot"><span>dbt: 21 models, 138 tests passed; Sheets plus synthetic core data</span><span>05</span></div>
     </section>

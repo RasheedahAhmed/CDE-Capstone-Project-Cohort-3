@@ -81,12 +81,14 @@ C:\Users\HP\cdebite-venv\Scripts\dbt.exe show --select fct_orders --profiles-dir
 1. Establish approved AWS CLI/runtime authentication for Airflow and SSM; AWS CLI access is not needed to run the local Snowflake/dbt build. The source S3 data is accessible in the console and has been copied to the project bucket.
 2. Profile the copied Parquet files and inspect the real PostgreSQL source; three operational Sheets are already loaded into Snowflake RAW and the support/refunds CSV is in S3. Document load metadata.
 3. Implement idempotent extraction and raw Parquet writes for PostgreSQL and Sheets, including an S3 partition lookback for late data.
-4. Extend Airflow beyond CSV validation to orchestrate ingestion, dbt, retries, and failure notifications.
+4. Airflow now has a manual `cdebite_dbt_build` DAG with two retries for Snowflake/dbt validation and model tests. Configure its local Snowflake values in the ignored root `.env`, rebuild the image, and run it from the Airflow UI. Source ingestion, scheduling, and failure notifications are still pending.
 5. Docker packaging is defined in `airflow/Dockerfile`, and GitHub Actions now checks Python syntax and builds the Airflow image. Publishing that image to a registry and Terraform for any remaining approved cloud resources are pending.
 6. Profile and load the S3 Parquet and PostgreSQL sources, rerun models, document findings and known limitations, then submit the repository and management presentation.
 
 Open the browser-based [management presentation](docs/capstone_status_presentation.html) and use the arrow keys to navigate. It can also be printed from the browser.
-The [call runbook](docs/call_runbook.md) lists the Snowflake and dbt commands used so far and the project file locations. The GitHub Actions workflow builds the Airflow image but does not publish it to a registry yet.
+The [call runbook](docs/call_runbook.md) lists the Snowflake and dbt commands used so far and the project file locations. The GitHub Actions workflow runs lint and Python syntax checks and builds the Airflow image, but does not publish it to a registry yet.
+
+To configure the Airflow dbt DAG locally, copy `.env.example` to `.env` in the repository root and fill in the Snowflake account identifier and private-key passphrase. Keep `.env` and `dbt/.secrets/` local. From the repository root, rebuild/start Airflow with `docker compose -p cdebite-capstone -f airflow/docker-compose.yaml up -d --build`, then trigger `cdebite_dbt_build` in the Airflow UI. This DAG runs `dbt debug` followed by the existing model/test build; it does not extract source data.
 
 The project guide says “eleven entities” but lists six PostgreSQL tables, two S3 datasets, and four Sheets (12 datasets). That count remains to be confirmed. See the [data inventory](docs/data_inventory.md).
 
