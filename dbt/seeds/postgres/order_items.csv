@@ -1,0 +1,5 @@
+order_item_id,order_id,item_name,item_category,quantity,unit_price,line_total,created_at
+ITM-00001,ORD-00001,Margherita Pizza,pizza,1,18.00,18.00,2026-10-01 18:01:00
+ITM-00002,ORD-00001,Garlic Bread,side,2,6.00,12.00,2026-10-01 18:01:00
+ITM-00003,ORD-00002,Chicken Bowl,bowl,1,22.00,22.00,2026-10-02 08:01:00
+ITM-00004,ORD-00003,Family Pizza,pizza,1,45.00,45.00,2026-10-03 12:01:00

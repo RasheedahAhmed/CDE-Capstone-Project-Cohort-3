@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: Cleaned user records from the transactional PostgreSQL source.
+    columns:
+      - name: user_id
+        data_tests: [not_null, unique]
+      - name: email
+        data_tests: [not_null]
+      - name: signup_at
+        data_tests: [not_null]
+      - name: updated_at
+        data_tests: [not_null]

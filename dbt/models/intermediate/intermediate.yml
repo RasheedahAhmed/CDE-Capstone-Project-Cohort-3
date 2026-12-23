@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: int_app_session_summary
+    description: One row per non-null app session, summarizing observed events and arrival timestamps. The event taxonomy has not yet been profiled, so this is not a named conversion funnel.
+    columns:
+      - name: session_id
+        data_tests: [not_null, unique]
+      - name: event_count
+        data_tests: [not_null]
+      - name: distinct_user_count
+        data_tests: [not_null]
+      - name: first_event_at
+        data_tests: [not_null]
+
+  - name: int_order_courier_telemetry
+    description: GPS measurements summarized by order and courier. These measurements do not define delivery completion or distance traveled.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_couriers')
+                field: courier_id
+      - name: gps_ping_count
+        data_tests: [not_null]
+
+  - name: int_order_support_promo_context
+    description: One row per order, with support-ticket refund amounts and an effective-date promo lookup that checks restaurant city targeting. Refund amounts are reported values across all ticket statuses, not confirmed paid refunds.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+      - name: support_ticket_count
+        data_tests: [not_null]
+      - name: reported_refund_amount
+        description: Sum of non-null refund amounts present on support tickets; null when tickets exist but all amounts are missing, zero when no ticket exists.
+      - name: tickets_with_refund_amount
+        data_tests: [not_null]
+      - name: promo_match_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['no_promo_code', 'unmatched', 'matched', 'ambiguous', 'restaurant_city_missing']

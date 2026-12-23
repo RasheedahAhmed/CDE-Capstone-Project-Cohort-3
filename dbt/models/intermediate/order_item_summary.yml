@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_order_item_summary
+    description: One row per order with item-line count, quantity, recorded line totals, and quantity-times-price values.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: item_line_count
+        data_tests: [not_null]
+      - name: item_quantity
+        data_tests: [not_null]
+      - name: item_line_total_sum
+        data_tests: [not_null]
+      - name: quantity_price_sum
+        data_tests: [not_null]

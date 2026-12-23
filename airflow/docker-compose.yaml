@@ -1,0 +1,19 @@
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    image: cdebite-airflow:2.10.5
+    command: standalone
+    ports:
+      - "8081:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - airflow_data:/opt/airflow
+      - ./dags:/opt/airflow/dags
+      - ./input:/opt/airflow/input:ro
+    restart: unless-stopped
+
+volumes:
+  airflow_data:

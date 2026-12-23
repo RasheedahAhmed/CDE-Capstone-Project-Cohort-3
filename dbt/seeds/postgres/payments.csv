@@ -1,0 +1,5 @@
+payment_id,order_id,payment_method,payment_status,amount,currency,provider_txn_ref,attempt_number,created_at,updated_at
+PAY-00001,ORD-00001,card,succeeded,29.50,EUR,TXN-10001,1,2026-10-01 19:03:00,2026-10-01 19:03:10
+PAY-00002,ORD-00002,card,failed,25.00,EUR,TXN-10002,1,2026-10-02 08:02:00,2026-10-02 08:02:05
+PAY-00003,ORD-00003,wallet,failed,44.00,EUR,TXN-10003,1,2026-10-03 12:59:00,2026-10-03 12:59:05
+PAY-00004,ORD-00003,wallet,succeeded,44.00,EUR,TXN-10004,2,2026-10-03 13:01:00,2026-10-03 13:01:08

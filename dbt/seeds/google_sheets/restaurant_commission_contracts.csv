@@ -1,0 +1,3 @@
+contract_id,restaurant_id,restaurant_name,commission_pct,onboarding_fee,effective_from,effective_to
+CTR-00001,REST-00001," Ward Pizza ",25.00,150.00,2026-09-01,2026-10-16
+CTR-00002,REST-00001,Ward Pizza,23.50,0.00,2026-10-17,2099-12-31

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_restaurants
+    description: Cleaned restaurant records from the transactional PostgreSQL source.
+    columns:
+      - name: restaurant_id
+        data_tests: [not_null, unique]
+      - name: restaurant_name
+        data_tests: [not_null]
+      - name: city
+        data_tests: [not_null]
+      - name: created_at
+        data_tests: [not_null]
+      - name: updated_at
+        data_tests: [not_null]

@@ -1,0 +1,3 @@
+user_id,full_name,email,phone_number,city,signup_at,account_status,updated_at
+USR-00001,Amara Silva,AMARA.SILVA@example.com,+351 910 000 001,Lisbon,2025-08-01 09:00:00,ACTIVE,2026-10-03 14:00:00
+USR-00002,Tiago Costa, tiago.costa@example.com ,+351 910 000 002,Braga,2025-09-10 11:30:00,active,2026-10-02 08:30:00

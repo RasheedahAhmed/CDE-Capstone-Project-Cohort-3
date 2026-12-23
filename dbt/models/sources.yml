@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: cdebite_raw
+    description: Raw landing tables populated by ingestion. Local dbt seeds provide synthetic stand-ins for these tables.
+    schema: raw
+    tables:
+      - name: users
+        description: Raw snapshot from the transactional Users table.
+      - name: couriers
+        description: Raw snapshot from the transactional Couriers table.
+      - name: app_events
+        description: Synthetic local fixture for source App_Events Parquet rows.
+      - name: driver_gps_pings
+        description: Synthetic local fixture for source Driver_gps_pings Parquet rows.
+      - name: orders
+        description: Raw snapshot from the transactional Orders table.
+      - name: order_items
+        description: Raw snapshot from the transactional Order_Items table.
+      - name: payments
+        description: Raw snapshot from the transactional Payments table, preserving payment attempts.
+      - name: restaurants
+        description: Raw snapshot from the transactional Restaurants table.
+      - name: support_refunds_disputes
+        description: Raw snapshot from the support and refund tracker.
+      - name: restaurant_commission_contracts
+        description: Raw snapshot from the restaurant commission contract tracker.
+      - name: marketing_campaigns_promos
+        description: Raw snapshot from the campaign and promotion tracker.
+      - name: courier_shifts_incentives
+        description: Raw snapshot from the courier shift and incentive tracker.

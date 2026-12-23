@@ -1,0 +1,4 @@
+order_id,user_id,restaurant_id,courier_id,promo_code,order_status,subtotal_amount,delivery_fee,discount_amount,total_amount,placed_at,preparing_at,picked_up_at,delivered_at,cancelled_at,updated_at
+ORD-00001,USR-00001,REST-00001,COU-00001,welcome15,delivered,30.00,4.00,4.50,29.50,2026-10-01 18:00:00,2026-10-01 18:10:00,2026-10-01 18:38:00,2026-10-01 19:02:00,,2026-10-01 19:02:00
+ORD-00002,USR-00002,REST-00002,COU-00002,,cancelled,22.00,3.00,0.00,25.00,2026-10-02 08:00:00,2026-10-02 08:09:00,,,2026-10-02 08:24:00,2026-10-02 08:24:00
+ORD-00003,USR-00001,REST-00001,COU-00001,SAVE20,delivered,45.00,4.00,5.00,44.00,2026-10-03 12:00:00,2026-10-03 12:06:00,2026-10-03 12:35:00,2026-10-03 12:58:00,,2026-10-03 12:58:00

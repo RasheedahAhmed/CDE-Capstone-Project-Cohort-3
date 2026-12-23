@@ -1,0 +1,28 @@
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+
+# dbt local profile and generated artifacts
+dbt/profiles.yml
+dbt/.user.yml
+dbt/.secrets/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.venv/
+dbt/*.duckdb
+dbt/*.duckdb.wal
+
+# Terraform local state and downloaded providers
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+
+# Source exports stay local; use the approved storage locations
+airflow/input/*.csv

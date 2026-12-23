@@ -1,0 +1,4 @@
+event_id,session_id,user_id,order_id,restaurant_id,event_name,event_timestamp,ingested_at,promo_code,device_platform,app_version,city,event_properties,year,month,day
+EVT-00001,SES-00001,USR-00001,,REST-00001,restaurant_view,2026-10-01T10:00:00,2026-10-01T10:00:08,,ios,2.4.0,lisbon,"{""screen"":""restaurant_detail""}",2026,10,1
+EVT-00002,SES-00001,USR-00001,ORD-00001,REST-00001,order_placed,2026-10-01T10:05:00,2026-10-01T10:05:12,WELCOME15,ios,2.4.0,lisbon,"{""source"":""checkout""}",2026,10,1
+EVT-00003,SES-00002,USR-00002,,REST-00002,checkout_started,2026-10-02T18:30:00,2026-10-03T08:10:00,,android,2.3.1,braga,"{""late_arrival_example"":true}",2026,10,2

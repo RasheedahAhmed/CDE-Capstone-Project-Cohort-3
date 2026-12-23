@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_app_events
+    description: Cleaned app event rows. Event properties remain source JSON text until the source schema is profiled.
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: event_timestamp
+        data_tests: [not_null]
+      - name: ingested_at
+        data_tests: [not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: restaurant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+
+  - name: stg_driver_gps_pings
+    description: Cleaned courier GPS pings. Both event time and received time are retained to support late-arrival analysis.
+    columns:
+      - name: ping_id
+        data_tests: [not_null, unique]
+      - name: courier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_couriers')
+                field: courier_id
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
