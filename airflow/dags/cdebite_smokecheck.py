@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from airflow import DAG
 from airflow.operators.python import PythonOperator
+from airflow import DAG
 
 
 def confirm_airflow_running():
